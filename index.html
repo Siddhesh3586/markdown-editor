@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Likho — Markdown Editor | Likho idhar, dikhe udhar</title>
+<meta name="description" content="Likho is a free, private, mobile-first Markdown editor with live preview, templates, multiple documents saved in your browser, outline, word count and .md / .html export.">
+<meta name="theme-color" content="#f4efe3">
+<meta property="og:title" content="Likho — Markdown Editor">
+<meta property="og:description" content="Likho idhar, dikhe udhar. Live Markdown preview, templates, autosave and export — all in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e4a3a'/%3E%3Cpath d='M18 14h24l8 8v28H18z' fill='%23f4efe3'/%3E%3Cpath d='M24 28h16M24 36h16M24 44h10' stroke='%23c97b2d' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Likho home">
+    <span class="brand-mark" aria-hidden="true">✎</span>
+    <span class="brand-text">Likho<em>.</em></span>
+  </a>
+  <p class="tagline">Likho idhar, dikhe udhar.</p>
+  <div class="top-actions">
+    <span id="saveState" class="save-state" role="status" aria-live="polite">Saved ✓</span>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Dark / light">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="kicker">Markdown editor · private by design</p>
+    <h1>Plain text likho,<br><span class="hl">polished page</span> pao.</h1>
+    <p class="lede">Blog, README, meeting notes ya study notes — left mein Markdown, right mein live preview. Sab kuch tumhare browser mein hi save hota hai, koi account nahi, koi server nahi.</p>
+    <div class="hero-stats" aria-label="Document statistics">
+      <div class="hstat"><b><span data-count id="statWords">0</span></b><span>words</span></div>
+      <div class="hstat"><b><span data-count id="statChars">0</span></b><span>characters</span></div>
+      <div class="hstat"><b><span data-count id="statRead">0</span> min</b><span>reading time</span></div>
+      <div class="hstat"><b><span data-count id="statHeadings">0</span></b><span>headings</span></div>
+    </div>
+  </section>
+
+  <section class="studio reveal" aria-label="Markdown studio">
+    <div class="studio-head">
+      <input id="docTitle" class="doc-title" type="text" value="Untitled note" maxlength="80" aria-label="Document title" autocomplete="off">
+      <div class="view-switch" role="group" aria-label="View mode">
+        <button type="button" data-view="write">✏️ Write</button>
+        <button type="button" data-view="split" class="active">◧ Split</button>
+        <button type="button" data-view="preview">👀 Preview</button>
+      </div>
+    </div>
+
+    <div class="toolbar" role="toolbar" aria-label="Formatting">
+      <button type="button" data-act="h1" title="Heading 1">H1</button>
+      <button type="button" data-act="h2" title="Heading 2">H2</button>
+      <button type="button" data-act="bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+      <button type="button" data-act="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+      <button type="button" data-act="strike" title="Strikethrough"><s>S</s></button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-act="link" title="Link (Ctrl+K)">🔗</button>
+      <button type="button" data-act="code" title="Inline code">&lt;/&gt;</button>
+      <button type="button" data-act="quote" title="Quote">❝</button>
+      <button type="button" data-act="ul" title="Bullet list">• List</button>
+      <button type="button" data-act="ol" title="Numbered list">1. List</button>
+      <button type="button" data-act="task" title="Checklist">☑ Task</button>
+      <button type="button" data-act="table" title="Table">▦ Table</button>
+      <button type="button" data-act="hr" title="Divider">— Line</button>
+    </div>
+
+    <div class="panes" id="panes" data-view="split">
+      <div class="pane pane-write">
+        <label class="pane-label" for="editor">Markdown</label>
+        <textarea id="editor" spellcheck="true" placeholder="# Apna title likho…&#10;&#10;Phir bas likhte jao. **Bold**, *italic*, lists — sab chalega."></textarea>
+      </div>
+      <div class="pane pane-preview">
+        <span class="pane-label">Preview</span>
+        <article id="preview" class="preview" aria-live="off"></article>
+      </div>
+    </div>
+
+    <div class="studio-foot">
+      <div class="foot-group">
+        <button id="copyMd" class="btn btn-ghost" type="button">Copy Markdown</button>
+        <button id="copyHtml" class="btn btn-ghost" type="button">Copy HTML</button>
+      </div>
+      <div class="foot-group">
+        <button id="downloadMd" class="btn" type="button">⬇ .md</button>
+        <button id="downloadHtml" class="btn btn-primary" type="button">⬇ .html</button>
+        <button id="printBtn" class="btn btn-ghost" type="button">🖨 Print</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid reveal">
+    <div class="card">
+      <h2>📚 Meri documents</h2>
+      <p class="card-note">Browser mein autosave hoti hain (localStorage). Device badla toh export kar lena.</p>
+      <ul id="docList" class="doc-list"></ul>
+      <button id="newDoc" class="btn btn-primary btn-block" type="button">＋ Nayi document</button>
+    </div>
+
+    <div class="card">
+      <h2>🧭 Outline</h2>
+      <p class="card-note">Headings pe click karo, editor wahi jump karega.</p>
+      <ul id="outline" class="outline"></ul>
+      <p id="outlineEmpty" class="empty">Abhi koi heading nahi. <code># Title</code> likh ke dekho.</p>
+    </div>
+
+    <div class="card">
+      <h2>⚡ Templates</h2>
+      <p class="card-note">Ek click mein ready structure — nayi document mein khulta hai.</p>
+      <div class="template-grid">
+        <button type="button" data-template="blog">✍️ Blog post</button>
+        <button type="button" data-template="readme">💻 README</button>
+        <button type="button" data-template="meeting">🤝 Meeting notes</button>
+        <button type="button" data-template="study">📖 Study notes</button>
+      </div>
+      <h3 class="mini-head">Shortcuts</h3>
+      <ul class="shortcuts">
+        <li><kbd>Ctrl/⌘ B</kbd> bold</li>
+        <li><kbd>Ctrl/⌘ I</kbd> italic</li>
+        <li><kbd>Ctrl/⌘ K</kbd> link</li>
+        <li><kbd>Tab</kbd> indent</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cheat reveal" aria-label="Markdown cheat sheet">
+    <h2>60-second cheat sheet</h2>
+    <div class="cheat-grid">
+      <div><code># Bada title</code><span>Heading</span></div>
+      <div><code>**bold**</code><span><strong>bold</strong></span></div>
+      <div><code>*italic*</code><span><em>italic</em></span></div>
+      <div><code>- point</code><span>Bullet list</span></div>
+      <div><code>- [ ] kaam</code><span>Checklist</span></div>
+      <div><code>&gt; quote</code><span>Blockquote</span></div>
+      <div><code>[text](https://…)</code><span>Link</span></div>
+      <div><code>`code`</code><span>Inline code</span></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Likho — tumhara likha, tumhare paas hi. Built by Siddhesh · <a href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">Portfolio</a></p>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
