@@ -96,7 +96,7 @@ function mdToHtml(md){
 }
 
 /* ---------- Templates & sample ---------- */
-const SAMPLE = `# Welcome to Likho ✎
+const SAMPLE = `# Welcome to Markdown Studio ✎
 
 **Likho idhar, dikhe udhar.** Left side jo bhi Markdown likhoge, right side usi waqt sundar page ban jayega.
 
@@ -230,7 +230,7 @@ function uid(){ return Date.now().toString(36) + Math.random().toString(36).slic
 function loadDocs(){
   try { docs = JSON.parse(localStorage.getItem(LS_DOCS)) || []; } catch { docs = []; }
   if (!Array.isArray(docs) || !docs.length){
-    docs = [{ id: uid(), title: "Welcome to Likho", body: SAMPLE, updated: Date.now() }];
+    docs = [{ id: uid(), title: "Welcome to Markdown Studio", body: SAMPLE, updated: Date.now() }];
   }
   activeId = docs[0].id;
 }
@@ -469,7 +469,7 @@ async function copyText(text, msg){
   }
 }
 function slug(name){
-  return (name || "likho-note").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "likho-note";
+  return (name || "markdown-note").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "markdown-note";
 }
 function download(filename, content, type){
   const a = document.createElement("a");
@@ -485,7 +485,7 @@ $("#downloadMd").addEventListener("click", () => {
   toast(".md download ho gaya ⬇");
 });
 $("#downloadHtml").addEventListener("click", () => {
-  const title = esc(titleInput.value.trim() || "Likho note");
+  const title = esc(titleInput.value.trim() || "Markdown note");
   const html = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${title}</title>\n<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7;color:#22302a}code{background:#ece3d0;padding:1px 6px;border-radius:6px}pre{background:#22302a;color:#f0e6cf;padding:16px;border-radius:12px;overflow-x:auto}pre code{background:none}blockquote{border-left:4px solid #c97b2d;margin:1em 0;padding:8px 18px;background:#f3ddba}table{border-collapse:collapse}th,td{border:1px solid #ddd0b8;padding:8px 12px}img{max-width:100%}</style>\n</head>\n<body>\n${mdToHtml(editor.value)}\n</body>\n</html>`;
   download(slug(titleInput.value) + ".html", html, "text/html;charset=utf-8");
   toast(".html download ho gaya ⬇");

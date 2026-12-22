@@ -1,4 +1,4 @@
-# Likho — Markdown Editor
+# Markdown Studio — Markdown Editor
 
 **Likho idhar, dikhe udhar.** A free, private, mobile-first Markdown editor that runs entirely in the browser.
 
